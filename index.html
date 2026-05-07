@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Result Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<h1>Student Result Dashboard</h1>
+
+<a href="/add" class="btn">Add Student</a>
+
+<table>
+    <tr>
+        <th>Name</th>
+        <th>Total</th>
+        <th>Percentage</th>
+        <th>Result</th>
+    </tr>
+
+    {% for student in students %}
+    <tr>
+        <td>{{ student.name }}</td>
+        <td>{{ student.total }}</td>
+        <td>{{ student.percentage }}%</td>
+        <td>{{ student.result }}</td>
+    </tr>
+    {% endfor %}
+
+</table>
+
+</body>
+</html>
